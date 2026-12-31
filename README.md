@@ -1,35 +1,36 @@
-# ToolKons — Free Online Tools & Tutorials
-Production domain: https://toolkons.web.id
-20 browser-based tools, six original practical guides, per-tool instructions and examples, responsive UI, legal pages and SEO. No application backend or database needed.
+# ToolKons v3 — Free Online Tools & Articles
+Official domain: https://toolkons.web.id
+50 functional browser tools in ten categories, 50 practical English articles, 107 indexable content pages. Responsive static HTML, CSS and JavaScript with offline build-generation Python; no application server or database.
 
-## Update the existing GitHub repository (Windows or browser)
-Extract this ZIP. Upload the entire **dist** folder, build.py, README.md and wrangler.jsonc into the ROOT of the existing toolkons repository, replacing matching files. Keep the directory structure; do not upload the ZIP itself. In GitHub's upload screen, drag the folder from File Explorer instead of using the file picker. Alternatively use GitHub Desktop, commit and push. Do not delete other repository content unless you know it is obsolete.
+## Update existing GitHub repository (recommended)
+Extract this archive. Keep the existing toolkons repository and Cloudflare project. 
+### Option A: GitHub Desktop (complete source)
+Clone or open your repository, copy/replace all files from this ZIP including dist/, commit to main and Push origin. There are over 100 content files, so GitHub Desktop avoids the web uploader's file-count limits.
+### Option B: GitHub web (small update)
+Upload the ROOT files build.py, extra_tools.py, articles.tsv, article_deep_dive.json, README.md, wrangler.jsonc and smoke-test.cjs. Next open your existing dist folder in GitHub and upload the two replacement assets dist/app.js and dist/style.css INTO that folder. You do not need to upload every new HTML file: the Cloudflare build regenerates all 107 pages and metadata. Intermediate deployment attempts may occur; check the final commit after all files are uploaded.
+Never upload the ZIP itself. Do not remove dist/app.js or dist/style.css.
 
-## Cloudflare Workers production deployment
-- Build command: python3 build.py
-- Deploy command: npx wrangler deploy
-- Root directory: /
-- Production branch: main
-- SITE_URL: https://toolkons.web.id (optional, already the default)
-- CONTACT_EMAIL: set to a real monitored address when available (optional; GitHub issues link by default)
-- ADSENSE_ENABLED: 1 (default); set to 0 if you need to disable the AdSense loader while configuring privacy/consent
-
-The build regenerates all HTML and SEO/ads.txt files in dist/ and preserves app.js and style.css. Both publisher code and ads.txt are part of the build template so they survive future deployments. The published output is dist/. Verify the newest deployment is Ready.
+## Cloudflare Workers settings
+- Build: python3 build.py
+- Deploy: npx wrangler deploy
+- Root: /
+- Branch: main
+- SITE_URL: https://toolkons.web.id (already the default)
+- CONTACT_EMAIL: set to a real monitored email when available. The contact page currently points to public GitHub Issues; don't use public issues for private requests.
+- ADSENSE_ENABLED: 1 (default); 0 disables the AdSense script without removing ads.txt.
+No new environment variables or hosting changes are necessary.
+Run `python3 build.py` from the repository root; it reads extra_tools.py, articles.tsv and article_deep_dive.json and automatically generates all HTML/SEO/ads.txt in dist/. Existing slugs remain valid.
 
 ## AdSense
 Publisher: ca-pub-8045604981433224
-ads.txt: https://toolkons.web.id/ads.txt
-Expected record: google.com, pub-8045604981433224, DIRECT, f08c47fec0942fa0
+Expected ads.txt: google.com, pub-8045604981433224, DIRECT, f08c47fec0942fa0
+Public URL https://toolkons.web.id/ads.txt must return the record as plain text. The Google tag is on the home and article pages, not interactive tools, legal pages or error screens. No manually created ad slots. Configure certified consent controls and Privacy & messaging where required before enabling serving. Keep ads away from navigation and tool controls. AdSense approval is not guaranteed. Do not edit a correct ads.txt repeatedly while waiting for Google to crawl it.
 
-The provided Google script is installed in the head of the homepage, guide index, and six tutorial articles. It is intentionally absent from tools, legal pages and the 404 page so tool inputs are not exposed to third-party scripts on those pages and ads do not interfere with interactive controls. No invented ad-slot IDs or manual ad units were added. Before enabling ad serving, configure the necessary consent and privacy messages in AdSense > Privacy & messaging. Use a Google-certified CMP as required for personalized ads in the EEA, UK and Switzerland, and check applicable regional requirements. Set exclusions as necessary and review the real user experience on mobile. If privacy setup is not ready, keep Auto ads off and use ADSENSE_ENABLED=0 if needed; ads.txt stays available for verification. Compare the ads.txt line with your actual AdSense dashboard and check updates.
-AdSense verification, approval and revenue are not guaranteed. Keep publishing helpful original content and verify the site in Search Console by DNS or another offered method. Do not click your own ads or use artificial traffic.
+## Tool limits
+PDF converters: image to single-page PDF (no OCR) and plain ASCII text to paginated PDF. Existing PDF merging, extraction, PDF-to-image and compression are not provided.
+Image tools accept JPEG, PNG and WebP up to 30 MB; processed images limited to 20 megapixels. Output formats depend on the browser. Keep originals. Browser cryptography requires secure context. Do not paste secrets into casual demos.
+Articles use focused, topic-specific examples; they are concise rather than padded to an arbitrary word count. Review and expand with your own experience before requesting AdSense review.
 
-## Verify after deployment
-- https://toolkons.web.id/
-- https://toolkons.web.id/sitemap.xml
-- https://toolkons.web.id/robots.txt
-- https://toolkons.web.id/ads.txt
-- https://toolkons.web.id/privacy/
-- Test each tool and check the public site on a phone and desktop. Use Ctrl+0 to restore default browser zoom.
-
-No support email has been invented. Contact currently links to the public GitHub issue tracker; add an actual private support email in CONTACT_EMAIL before accepting private inquiries.
+## Verification
+`python3 build.py` regenerates the site. `node --check dist/app.js` validates syntax. `node smoke-test.cjs` runs all 50 logic branches against fixtures with mock DOM and mock Canvas. Real browser codec/file tests are still required on deployment.
+Open https://toolkons.web.id/, /guides/, /ads.txt, /robots.txt, /sitemap.xml and check actual image and PDF downloads on desktop and mobile. Use Ctrl+0 for Chrome's normal zoom.
