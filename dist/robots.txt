@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://toolnest-free-tools.ricky-chip-2968.chatgpt.site/sitemap.xml
