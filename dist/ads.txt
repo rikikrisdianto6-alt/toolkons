@@ -1,1 +1,1 @@
-# No authorized ad sellers configured. Replace with the exact record provided by Google AdSense after setup.
+google.com, pub-8045604981433224, DIRECT, f08c47fec0942fa0

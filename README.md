@@ -1,18 +1,35 @@
-# ToolNest – static tools and tutorials
-20 browser-only tools, six original tutorials, per-tool instructions, example and limitations, accessible responsive layouts, legal pages, sitemap and robots.txt. No application backend, dependencies or database required.
+# ToolKons — Free Online Tools & Tutorials
+Production domain: https://toolkons.web.id
+20 browser-based tools, six original practical guides, per-tool instructions and examples, responsive UI, legal pages and SEO. No application backend or database needed.
 
-## Deploy via GitHub and Cloudflare Pages
-1. Create a GitHub repository and commit this project's files. Use GitHub's web interface or Git CLI.
-2. Before deployment, replace the temporary public origin with your domain and configure a real support address: 
-   `SITE_URL=https://your-domain.com CONTACT_EMAIL=support@your-domain.com python3 build.py`
-   Commit the regenerated dist/ folder. The site is built to run at the domain root, not a GitHub project subpath.
-3. In Cloudflare Pages, connect the GitHub repository. Use framework preset None, leave build command blank, and set output directory to dist. Or use build command `python3 build.py` and set SITE_URL and CONTACT_EMAIL as environment variables.
-4. Add your custom domain in Pages, complete DNS verification, enable HTTPS, and confirm the canonical URLs and sitemap use your chosen domain.
-5. Submit sitemap.xml in Google Search Console. Test all tools and links on your final domain.
+## Update the existing GitHub repository (Windows or browser)
+Extract this ZIP. Upload the entire **dist** folder, build.py, README.md and wrangler.jsonc into the ROOT of the existing toolkons repository, replacing matching files. Keep the directory structure; do not upload the ZIP itself. In GitHub's upload screen, drag the folder from File Explorer instead of using the file picker. Alternatively use GitHub Desktop, commit and push. Do not delete other repository content unless you know it is obsolete.
 
-## Google AdSense preparation
-No ad scripts or fictitious publisher ID are included. Before applying, replace contact placeholders, review the legal policies, revise the editorial guides to match your actual site and ownership, and check all tools and mobile rendering. AdSense approval is not guaranteed.
-After acquiring a real publisher ID, add Google's account-specific verification script to the head template in build.py as instructed in AdSense, regenerate, and verify ownership. Add the exact ads.txt record supplied by Google to the build template, not a dummy publisher ID. Implement a Google-certified CMP when required for the visitor's region, update the privacy policy to explain advertising cookies and data use, and confirm all consent requirements before enabling ads.
-Keep ads away from tool controls, downloads and results. Start with ad placements on content-rich guides; do not display ads on empty/error screens. Check the AdSense policies and any hosting terms for your specific account.
-## Limits
-Image input: JPEG, PNG, WebP; 30 MB file size, 20 MP processed output; resize max 4096 px. Image codecs and clipboard require a compatible browser. Output is not guaranteed to be smaller. No PDF tools in this release.
+## Cloudflare Workers production deployment
+- Build command: python3 build.py
+- Deploy command: npx wrangler deploy
+- Root directory: /
+- Production branch: main
+- SITE_URL: https://toolkons.web.id (optional, already the default)
+- CONTACT_EMAIL: set to a real monitored address when available (optional; GitHub issues link by default)
+- ADSENSE_ENABLED: 1 (default); set to 0 if you need to disable the AdSense loader while configuring privacy/consent
+
+The build regenerates all HTML and SEO/ads.txt files in dist/ and preserves app.js and style.css. Both publisher code and ads.txt are part of the build template so they survive future deployments. The published output is dist/. Verify the newest deployment is Ready.
+
+## AdSense
+Publisher: ca-pub-8045604981433224
+ads.txt: https://toolkons.web.id/ads.txt
+Expected record: google.com, pub-8045604981433224, DIRECT, f08c47fec0942fa0
+
+The provided Google script is installed in the head of the homepage, guide index, and six tutorial articles. It is intentionally absent from tools, legal pages and the 404 page so tool inputs are not exposed to third-party scripts on those pages and ads do not interfere with interactive controls. No invented ad-slot IDs or manual ad units were added. Before enabling ad serving, configure the necessary consent and privacy messages in AdSense > Privacy & messaging. Use a Google-certified CMP as required for personalized ads in the EEA, UK and Switzerland, and check applicable regional requirements. Set exclusions as necessary and review the real user experience on mobile. If privacy setup is not ready, keep Auto ads off and use ADSENSE_ENABLED=0 if needed; ads.txt stays available for verification. Compare the ads.txt line with your actual AdSense dashboard and check updates.
+AdSense verification, approval and revenue are not guaranteed. Keep publishing helpful original content and verify the site in Search Console by DNS or another offered method. Do not click your own ads or use artificial traffic.
+
+## Verify after deployment
+- https://toolkons.web.id/
+- https://toolkons.web.id/sitemap.xml
+- https://toolkons.web.id/robots.txt
+- https://toolkons.web.id/ads.txt
+- https://toolkons.web.id/privacy/
+- Test each tool and check the public site on a phone and desktop. Use Ctrl+0 to restore default browser zoom.
+
+No support email has been invented. Contact currently links to the public GitHub issue tracker; add an actual private support email in CONTACT_EMAIL before accepting private inquiries.
